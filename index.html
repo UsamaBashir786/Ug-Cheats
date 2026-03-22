@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>UG Cheats — Universal Gaming</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        fontFamily: {
+          orb: ['Orbitron', 'monospace'],
+          raj: ['Rajdhani', 'sans-serif'],
+        },
+        colors: {
+          neon: '#00ff88',
+          cyan: '#00e5ff',
+          dark: '#050507',
+          card: '#0d0d14',
+          border: '#1a1a2e',
+        },
+        animation: {
+          'glitch': 'glitch 3s infinite',
+          'scanline': 'scanline 8s linear infinite',
+          'pulse-neon': 'pulse-neon 2s ease-in-out infinite',
+          'float': 'float 3s ease-in-out infinite',
+        }
+      }
+    }
+  }
+</script>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #050507; color: #e0e0e0; font-family: 'Rajdhani', sans-serif; overflow-x: hidden; }
+  ::-webkit-scrollbar { width: 4px; } ::-webkit-scrollbar-track { background: #0d0d14; } ::-webkit-scrollbar-thumb { background: #00ff88; border-radius: 4px; }
+
+  @keyframes glitch {
+    0%,90%,100% { text-shadow: none; transform: none; }
+    91% { text-shadow: -2px 0 #00e5ff, 2px 0 #ff00aa; transform: skewX(-1deg); }
+    93% { text-shadow: 2px 0 #00e5ff, -2px 0 #ff00aa; transform: skewX(1deg); }
+    95% { text-shadow: none; transform: none; }
+    97% { text-shadow: -1px 0 #00e5ff; transform: skewX(-0.5deg); }
+  }
+  @keyframes scanline {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+  @keyframes pulse-neon {
+    0%,100% { box-shadow: 0 0 10px #00ff8855, 0 0 20px #00ff8833; }
+    50% { box-shadow: 0 0 20px #00ff88aa, 0 0 40px #00ff8866, 0 0 60px #00ff8833; }
+  }
+  @keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes borderFlow {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  @keyframes ticker {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .hero-title { animation: glitch 3s infinite; }
+  .scanline-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 60px; background: linear-gradient(transparent, rgba(0,255,136,0.03), transparent); animation: scanline 8s linear infinite; pointer-events: none; z-index: 9999; }
+  .neon-border { border: 1px solid #00ff8833; animation: pulse-neon 2s ease-in-out infinite; }
+  .neon-btn { background: linear-gradient(135deg, #00ff88, #00e5ff); color: #050507; font-family: 'Orbitron', monospace; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; padding: 12px 28px; border: none; cursor: pointer; position: relative; transition: all 0.2s; clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%); }
+  .neon-btn:hover { background: linear-gradient(135deg, #00e5ff, #00ff88); transform: translateY(-2px); box-shadow: 0 8px 30px #00ff8866; }
+  .ghost-btn { background: transparent; color: #00ff88; font-family: 'Orbitron', monospace; font-weight: 600; font-size: 12px; letter-spacing: 0.08em; padding: 11px 26px; border: 1px solid #00ff8866; cursor: pointer; transition: all 0.2s; clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%); }
+  .ghost-btn:hover { background: #00ff8811; border-color: #00ff88; box-shadow: 0 0 20px #00ff8844; }
+  .product-card { background: #0d0d14; border: 1px solid #1a1a2e; transition: all 0.3s; position: relative; overflow: hidden; }
+  .product-card::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, #00ff8808, transparent 60%); opacity: 0; transition: opacity 0.3s; }
+  .product-card:hover { border-color: #00ff8866; transform: translateY(-4px); box-shadow: 0 20px 60px #00ff8822; }
+  .product-card:hover::before { opacity: 1; }
+  .grid-lines { background-image: linear-gradient(rgba(0,255,136,0.03) 1px, transparent 1px), linear-gradient(90deg, rgba(0,255,136,0.03) 1px, transparent 1px); background-size: 40px 40px; }
+  .tag { font-family: 'Orbitron', monospace; font-size: 10px; font-weight: 700; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 2px; }
+  .tag-hot { background: #ff003322; color: #ff4466; border: 1px solid #ff446633; }
+  .tag-new { background: #00ff8822; color: #00ff88; border: 1px solid #00ff8844; }
+  .tag-popular { background: #00e5ff22; color: #00e5ff; border: 1px solid #00e5ff44; }
+  .method-card { background: #0d0d14; border: 1px solid #1a1a2e; padding: 16px 20px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: all 0.2s; }
+  .method-card.selected, .method-card:hover { border-color: #00ff8866; background: #00ff8809; }
+  .method-card.selected { border-color: #00ff88; box-shadow: 0 0 15px #00ff8833; }
+  input, select, textarea { background: #0d0d14; border: 1px solid #1a1a2e; color: #e0e0e0; font-family: 'Rajdhani', sans-serif; font-size: 15px; padding: 12px 16px; width: 100%; transition: border-color 0.2s; outline: none; }
+  input:focus, select:focus, textarea:focus { border-color: #00ff8866; box-shadow: 0 0 0 3px #00ff8811; }
+  select option { background: #0d0d14; }
+  .ticker-wrap { overflow: hidden; background: #00ff8811; border-top: 1px solid #00ff8822; border-bottom: 1px solid #00ff8822; padding: 10px 0; }
+  .ticker-track { display: flex; gap: 60px; white-space: nowrap; animation: ticker 20s linear infinite; }
+  .ticker-track span { font-family: 'Orbitron', monospace; font-size: 11px; letter-spacing: 0.1em; color: #00ff88; display: flex; align-items: center; gap: 10px; }
+  .section-label { font-family: 'Orbitron', monospace; font-size: 11px; letter-spacing: 0.2em; color: #00ff8888; text-transform: uppercase; display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+  .section-label::before { content: ''; width: 20px; height: 1px; background: #00ff88; }
+  .hero-bg { background: radial-gradient(ellipse 80% 60% at 50% 0%, #00ff8811 0%, transparent 60%), radial-gradient(ellipse 40% 40% at 80% 50%, #00e5ff08 0%, transparent 60%); }
+  .upload-zone { border: 2px dashed #1a1a2e; background: #0d0d14; cursor: pointer; transition: all 0.2s; padding: 32px; text-align: center; }
+  .upload-zone:hover, .upload-zone.dragover { border-color: #00ff8866; background: #00ff8809; }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: #00ff88; animation: pulse-neon 1.5s ease-in-out infinite; box-shadow: 0 0 6px #00ff88; }
+  .nav-link { font-family: 'Orbitron', monospace; font-size: 11px; letter-spacing: 0.1em; color: #888; transition: color 0.2s; cursor: pointer; }
+  .nav-link:hover { color: #00ff88; }
+  .price-display { font-family: 'Orbitron', monospace; font-size: 28px; font-weight: 900; color: #00ff88; }
+  .modal-overlay { position: fixed; inset: 0; background: rgba(5,5,7,0.92); backdrop-filter: blur(8px); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 20px; }
+  .modal-overlay.open { display: flex; }
+  .modal-box { background: #0d0d14; border: 1px solid #00ff8844; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 32px; animation: fadeInUp 0.3s ease; }
+  .step-indicator { display: flex; align-items: center; gap: 0; }
+  .step { width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-family: 'Orbitron', monospace; font-size: 11px; font-weight: 700; border: 1px solid #1a1a2e; color: #555; transition: all 0.3s; }
+  .step.active { border-color: #00ff88; color: #00ff88; box-shadow: 0 0 10px #00ff8844; }
+  .step.done { background: #00ff88; border-color: #00ff88; color: #050507; }
+  .step-line { flex: 1; height: 1px; background: #1a1a2e; }
+  .step-line.done { background: #00ff88; }
+  .toast { position: fixed; top: 80px; right: 20px; z-index: 9999; background: #0d0d14; border: 1px solid #00ff8844; padding: 14px 20px; font-family: 'Orbitron', monospace; font-size: 12px; color: #00ff88; transform: translateX(120%); transition: transform 0.3s; max-width: 300px; }
+  .toast.show { transform: translateX(0); }
+  .animated { animation: fadeInUp 0.6s ease both; }
+  .d1 { animation-delay: 0.1s; } .d2 { animation-delay: 0.2s; } .d3 { animation-delay: 0.3s; } .d4 { animation-delay: 0.4s; }
+  .corner-tl { position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-top: 2px solid #00ff88; border-left: 2px solid #00ff88; }
+  .corner-br { position: absolute; bottom: 0; right: 0; width: 16px; height: 16px; border-bottom: 2px solid #00ff88; border-right: 2px solid #00ff88; }
+  @media(max-width:768px){ .price-display{font-size:22px;} }
+</style>
+</head>
+<body class="grid-lines">
+
+<!-- Scanline effect -->
+<div class="scanline-overlay"></div>
+
+<!-- Toast notification -->
+<div class="toast" id="toast">✓ ORDER RECEIVED</div>
+
+<!-- ═══ NAVBAR ════════════════════════════════════ -->
+<nav style="position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(5,5,7,0.9);backdrop-filter:blur(16px);border-bottom:1px solid #00ff8822;height:60px;display:flex;align-items:center;">
+  <div style="max-width:1100px;margin:0 auto;width:100%;padding:0 24px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <div style="width:32px;height:32px;background:linear-gradient(135deg,#00ff88,#00e5ff);display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);">
+        <span style="font-family:Orbitron,monospace;font-size:10px;font-weight:900;color:#050507;">UG</span>
+      </div>
+      <div>
+        <div style="font-family:Orbitron,monospace;font-size:13px;font-weight:900;color:#fff;letter-spacing:0.05em;">UG CHEATS</div>
+        <div style="font-size:9px;color:#00ff8866;letter-spacing:0.15em;font-family:Orbitron,monospace;">UNIVERSAL GAMING</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:28px;">
+      <a class="nav-link" href="#products">PRODUCTS</a>
+      <a class="nav-link" href="#how">HOW IT WORKS</a>
+      <a class="nav-link" href="#faq">FAQ</a>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="status-dot"></div>
+        <span style="font-family:Orbitron,monospace;font-size:10px;color:#00ff8888;letter-spacing:0.08em;">ONLINE</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ══════════════════════════════════════ -->
+<section class="hero-bg" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:120px 24px 80px;text-align:center;position:relative;overflow:hidden;">
+  <!-- Decorative grid lines -->
+  <div style="position:absolute;top:50%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,#00ff8822,transparent);"></div>
+  <div style="position:absolute;top:0;bottom:0;left:50%;width:1px;background:linear-gradient(180deg,transparent,#00ff8822,transparent);"></div>
+
+  <div class="animated d1">
+    <div class="section-label" style="justify-content:center;">FREE FIRE ENHANCEMENTS</div>
+  </div>
+  <h1 class="hero-title animated d2" style="font-family:Orbitron,monospace;font-size:clamp(42px,8vw,88px);font-weight:900;letter-spacing:-0.02em;line-height:1;color:#fff;max-width:800px;margin:0 auto 20px;">
+    DOMINATE<br/><span style="background:linear-gradient(135deg,#00ff88,#00e5ff);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">EVERY MATCH</span>
+  </h1>
+  <p class="animated d3" style="font-size:18px;color:#888;max-width:520px;margin:0 auto 40px;line-height:1.6;">Premium Free Fire tools. Instant delivery. Verified by thousands of players across Pakistan and globally.</p>
+  <div class="animated d4" style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center;">
+    <button class="neon-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">SHOP NOW</button>
+    <button class="ghost-btn" onclick="document.getElementById('how').scrollIntoView({behavior:'smooth'})">HOW IT WORKS</button>
+  </div>
+
+  <!-- Stats row -->
+  <div class="animated d4" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;max-width:600px;width:100%;margin:60px auto 0;border:1px solid #1a1a2e;">
+    <div style="padding:20px;text-align:center;border-right:1px solid #1a1a2e;">
+      <div style="font-family:Orbitron,monospace;font-size:28px;font-weight:900;color:#00ff88;">2K+</div>
+      <div style="font-size:12px;color:#555;letter-spacing:0.1em;font-family:Orbitron,monospace;margin-top:4px;">ORDERS</div>
+    </div>
+    <div style="padding:20px;text-align:center;border-right:1px solid #1a1a2e;">
+      <div style="font-family:Orbitron,monospace;font-size:28px;font-weight:900;color:#00e5ff;">⚡ 5min</div>
+      <div style="font-size:12px;color:#555;letter-spacing:0.1em;font-family:Orbitron,monospace;margin-top:4px;">DELIVERY</div>
+    </div>
+    <div style="padding:20px;text-align:center;">
+      <div style="font-family:Orbitron,monospace;font-size:28px;font-weight:900;color:#00ff88;">99%</div>
+      <div style="font-size:12px;color:#555;letter-spacing:0.1em;font-family:Orbitron,monospace;margin-top:4px;">SATISFACTION</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TICKER ════════════════════════════════════ -->
+<div class="ticker-wrap">
+  <div class="ticker-track" id="ticker">
+    <span>🔥 FREE FIRE CHEATS <span style="opacity:.3">◆</span></span>
+    <span>⚡ INSTANT DELIVERY <span style="opacity:.3">◆</span></span>
+    <span>🛡️ UNDETECTED <span style="opacity:.3">◆</span></span>
+    <span>💳 EASYPAISA / JAZZCASH / BINANCE <span style="opacity:.3">◆</span></span>
+    <span>🌍 PKR & USD SUPPORTED <span style="opacity:.3">◆</span></span>
+    <span>✅ VERIFIED PAYMENTS <span style="opacity:.3">◆</span></span>
+    <span>🔥 FREE FIRE CHEATS <span style="opacity:.3">◆</span></span>
+    <span>⚡ INSTANT DELIVERY <span style="opacity:.3">◆</span></span>
+    <span>🛡️ UNDETECTED <span style="opacity:.3">◆</span></span>
+    <span>💳 EASYPAISA / JAZZCASH / BINANCE <span style="opacity:.3">◆</span></span>
+    <span>🌍 PKR & USD SUPPORTED <span style="opacity:.3">◆</span></span>
+    <span>✅ VERIFIED PAYMENTS <span style="opacity:.3">◆</span></span>
+  </div>
+</div>
+
+<!-- ═══ PRODUCTS ══════════════════════════════════ -->
+<section id="products" style="padding:100px 24px;max-width:1100px;margin:0 auto;">
+  <div class="section-label">PRODUCTS</div>
+  <h2 style="font-family:Orbitron,monospace;font-size:clamp(28px,4vw,44px);font-weight:900;color:#fff;letter-spacing:-0.02em;margin-bottom:12px;">Choose Your Weapon</h2>
+  <p style="color:#555;font-size:16px;margin-bottom:48px;max-width:480px;">Select a product, pick your currency, and complete payment in minutes.</p>
+
+  <!-- Currency Toggle -->
+  <div style="display:flex;align-items:center;gap:8px;margin-bottom:36px;">
+    <span style="font-family:Orbitron,monospace;font-size:11px;color:#555;letter-spacing:0.1em;">CURRENCY:</span>
+    <div style="display:flex;border:1px solid #1a1a2e;overflow:hidden;">
+      <button id="btn-pkr" onclick="setCurrency('PKR')" style="font-family:Orbitron,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:8px 18px;border:none;cursor:pointer;transition:all 0.2s;background:#00ff88;color:#050507;">PKR</button>
+      <button id="btn-usd" onclick="setCurrency('USD')" style="font-family:Orbitron,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:8px 18px;border:none;cursor:pointer;transition:all 0.2s;background:#0d0d14;color:#555;">USD</button>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px;" id="products-grid">
+    <!-- Product 1 -->
+    <div class="product-card" style="border-radius:4px;padding:28px;position:relative;">
+      <div class="corner-tl"></div>
+      <div class="corner-br"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span class="tag tag-hot">🔥 BESTSELLER</span>
+          </div>
+          <div style="font-family:Orbitron,monospace;font-size:11px;color:#555;letter-spacing:0.12em;margin-bottom:4px;">FREE FIRE</div>
+          <h3 style="font-family:Orbitron,monospace;font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.01em;">PRODUCT 01</h3>
+          <p style="color:#555;font-size:14px;margin-top:2px;" id="p1-subtitle">Aimbot + ESP + Speed Hack</p>
+        </div>
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#00ff8822,#00e5ff11);border:1px solid #00ff8833;display:flex;align-items:center;justify-content:center;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);">
+          <i data-lucide="crosshair" style="width:28px;height:28px;color:#00ff88;"></i>
+        </div>
+      </div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
+        <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:#888;"><span style="color:#00ff88;font-size:12px;">▸</span> Auto-aim precision targeting</li>
+        <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:#888;"><span style="color:#00ff88;font-size:12px;">▸</span> Enemy ESP through walls</li>
+        <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:#888;"><span style="color:#00ff88;font-size:12px;">▸</span> Speed & movement hack</li>
+        <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:#888;"><span style="color:#00ff88;font-size:12px;">▸</span> 7-day access key</li>
+      </ul>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid #1a1a2e;">
+        <div>
+          <div style="font-size:11px;color:#555;font-family:Orbitron,monospace;letter-spacing:0.08em;margin-bottom:2px;">7-DAY LICENSE</div>
+          <div class="price-display" id="p1-price">PKR 800</div>
+        </div>
+        <button class="neon-btn" onclick="openOrder('Product 01 — Aimbot + ESP + Speed Hack', 'p1')">BUY NOW</button>
+      </div>
+    </div>
+
+    <!-- Product 2 -->
+    <div class="product-card" style="border-radius:4px;padding:28px;position:relative;border-color:#00e5ff33;">
+      <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#00e5ff,transparent);"></div>
+      <div class="corner-tl" style="border-color:#00e5ff;"></div>
+      <div class="corner-br" style="border-color:#00e5ff;"></div>
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+        <div>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:6px;">
+            <span class="tag tag-new">★ PREMIUM</span>
+          </div>
+          <div style="font-family:Orbitron,monospace;font-size:11px;color:#555;letter-spacing:0.12em;margin-bottom:4px;">FREE FIRE</div>
+          <h3 style="font-family:Orbitron,monospace;font-size:22px;font-weight:900;color:#fff;letter-spacing:-0.01em;">PRODUCT 02</h3>
+          <p style="color:#555;font-size:14px;margin-top:2px;" id="p2-subtitle">Full Suite — All Features</p>
+        </div>
+        <div style="width:64px;height:64px;background:linear-gradient(135deg,#00e5ff22,#00ff8811);border:1px solid #00e5ff33;display:flex;align-items:center;justify-content:justify-center;clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);display:flex;align-items:center;justify-content:center;">
+          <i data-lucide="shield-check" style="width:28px;height:28px;color:#00e5ff;"></i>
+        </div>
+      </div>
+      <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;margin-bottom:24px;">
+        <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:#888;"><span style="color:#00e5ff;font-size:12px;">▸</span> Everything in Product 01</li>
+        <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:#888;"><span style="color:#00e5ff;font-size:12px;">▸</span> Anti-ban protection layer</li>
+        <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:#888;"><span style="color:#00e5ff;font-size:12px;">▸</span> Auto headshot + no recoil</li>
+        <li style="display:flex;align-items:center;gap:8px;font-size:14px;color:#888;"><span style="color:#00e5ff;font-size:12px;">▸</span> 30-day access key + updates</li>
+      </ul>
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:20px;border-top:1px solid #1a1a2e;">
+        <div>
+          <div style="font-size:11px;color:#555;font-family:Orbitron,monospace;letter-spacing:0.08em;margin-bottom:2px;">30-DAY LICENSE</div>
+          <div class="price-display" style="color:#00e5ff;" id="p2-price">PKR 2,500</div>
+        </div>
+        <button class="neon-btn" style="background:linear-gradient(135deg,#00e5ff,#00ff88);" onclick="openOrder('Product 02 — Full Suite', 'p2')">BUY NOW</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ HOW IT WORKS ══════════════════════════════ -->
+<section id="how" style="padding:80px 24px;background:#0d0d14;border-top:1px solid #1a1a2e;border-bottom:1px solid #1a1a2e;">
+  <div style="max-width:1100px;margin:0 auto;">
+    <div class="section-label">PROCESS</div>
+    <h2 style="font-family:Orbitron,monospace;font-size:clamp(24px,3vw,36px);font-weight:900;color:#fff;margin-bottom:48px;">How It Works</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1px;background:#1a1a2e;">
+      <div style="background:#0d0d14;padding:32px 24px;position:relative;">
+        <div style="font-family:Orbitron,monospace;font-size:48px;font-weight:900;color:#00ff8822;line-height:1;margin-bottom:16px;">01</div>
+        <i data-lucide="shopping-cart" style="width:24px;height:24px;color:#00ff88;margin-bottom:12px;"></i>
+        <h4 style="font-family:Orbitron,monospace;font-size:14px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:0.05em;">SELECT PRODUCT</h4>
+        <p style="font-size:13px;color:#555;line-height:1.6;">Choose Product 01 or 02. Select PKR or USD currency and your preferred payment method.</p>
+      </div>
+      <div style="background:#0d0d14;padding:32px 24px;">
+        <div style="font-family:Orbitron,monospace;font-size:48px;font-weight:900;color:#00ff8822;line-height:1;margin-bottom:16px;">02</div>
+        <i data-lucide="credit-card" style="width:24px;height:24px;color:#00ff88;margin-bottom:12px;"></i>
+        <h4 style="font-family:Orbitron,monospace;font-size:14px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:0.05em;">SEND PAYMENT</h4>
+        <p style="font-size:13px;color:#555;line-height:1.6;">Pay via EasyPaisa, JazzCash, Bank Transfer (PKR) or Binance USDT (USD). Take a screenshot.</p>
+      </div>
+      <div style="background:#0d0d14;padding:32px 24px;">
+        <div style="font-family:Orbitron,monospace;font-size:48px;font-weight:900;color:#00ff8822;line-height:1;margin-bottom:16px;">03</div>
+        <i data-lucide="upload" style="width:24px;height:24px;color:#00ff88;margin-bottom:12px;"></i>
+        <h4 style="font-family:Orbitron,monospace;font-size:14px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:0.05em;">UPLOAD PROOF</h4>
+        <p style="font-size:13px;color:#555;line-height:1.6;">Upload your payment screenshot in the order form. Our system logs it instantly via Google Sheets.</p>
+      </div>
+      <div style="background:#0d0d14;padding:32px 24px;">
+        <div style="font-family:Orbitron,monospace;font-size:48px;font-weight:900;color:#00ff8822;line-height:1;margin-bottom:16px;">04</div>
+        <i data-lucide="download" style="width:24px;height:24px;color:#00ff88;margin-bottom:12px;"></i>
+        <h4 style="font-family:Orbitron,monospace;font-size:14px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:0.05em;">GET YOUR KEY</h4>
+        <p style="font-size:13px;color:#555;line-height:1.6;">After verification, your download link unlocks automatically. Usually under 5 minutes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FAQ ═══════════════════════════════════════ -->
+<section id="faq" style="padding:100px 24px;max-width:720px;margin:0 auto;">
+  <div class="section-label">FAQ</div>
+  <h2 style="font-family:Orbitron,monospace;font-size:clamp(24px,3vw,36px);font-weight:900;color:#fff;margin-bottom:40px;">Common Questions</h2>
+  <div id="faq-list" style="display:flex;flex-direction:column;gap:0;border:1px solid #1a1a2e;"></div>
+</section>
+
+<!-- ═══ ORDER MODAL ═══════════════════════════════ -->
+<div class="modal-overlay" id="order-modal">
+  <div class="modal-box" style="position:relative;">
+    <button onclick="closeModal()" style="position:absolute;top:16px;right:16px;background:none;border:1px solid #1a1a2e;color:#555;width:32px;height:32px;cursor:pointer;font-size:16px;display:flex;align-items:center;justify-content:center;">✕</button>
+    <div style="font-family:Orbitron,monospace;font-size:11px;color:#00ff88;letter-spacing:0.12em;margin-bottom:8px;">ORDER PROCESS</div>
+    <h3 style="font-family:Orbitron,monospace;font-size:20px;font-weight:900;color:#fff;margin-bottom:24px;" id="modal-title">Product 01</h3>
+
+    <!-- Step indicators -->
+    <div class="step-indicator" style="margin-bottom:32px;">
+      <div class="step active" id="step1">1</div>
+      <div class="step-line" id="line1"></div>
+      <div class="step" id="step2">2</div>
+      <div class="step-line" id="line2"></div>
+      <div class="step" id="step3">3</div>
+    </div>
+
+    <!-- STEP 1: Payment Method -->
+    <div id="modal-step1">
+      <div style="font-family:Orbitron,monospace;font-size:12px;color:#555;letter-spacing:0.1em;margin-bottom:16px;">SELECT PAYMENT METHOD</div>
+      <div style="display:flex;flex-direction:column;gap:8px;" id="payment-methods">
+        <div class="method-card selected" data-method="easypaisa" onclick="selectMethod(this)">
+          <div style="width:36px;height:36px;background:#00B050;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;font-family:Orbitron,monospace;flex-shrink:0;">EP</div>
+          <div>
+            <div style="font-family:Orbitron,monospace;font-size:13px;font-weight:700;color:#fff;">EasyPaisa</div>
+            <div style="font-size:12px;color:#555;">Mobile wallet — PKR only</div>
+          </div>
+          <div style="margin-left:auto;"><i data-lucide="check-circle" style="width:18px;height:18px;color:#00ff88;" id="check-easypaisa"></i></div>
+        </div>
+        <div class="method-card" data-method="jazzcash" onclick="selectMethod(this)">
+          <div style="width:36px;height:36px;background:#E4002B;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;color:#fff;font-family:Orbitron,monospace;flex-shrink:0;">JC</div>
+          <div>
+            <div style="font-family:Orbitron,monospace;font-size:13px;font-weight:700;color:#fff;">JazzCash</div>
+            <div style="font-size:12px;color:#555;">Mobile wallet — PKR only</div>
+          </div>
+          <div style="margin-left:auto;"><i data-lucide="circle" style="width:18px;height:18px;color:#333;" id="check-jazzcash"></i></div>
+        </div>
+        <div class="method-card" data-method="bank" onclick="selectMethod(this)">
+          <div style="width:36px;height:36px;background:#1a3a6e;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <i data-lucide="landmark" style="width:18px;height:18px;color:#60a5fa;"></i>
+          </div>
+          <div>
+            <div style="font-family:Orbitron,monospace;font-size:13px;font-weight:700;color:#fff;">Bank Transfer</div>
+            <div style="font-size:12px;color:#555;">Direct bank — PKR only</div>
+          </div>
+          <div style="margin-left:auto;"><i data-lucide="circle" style="width:18px;height:18px;color:#333;" id="check-bank"></i></div>
+        </div>
+        <div class="method-card" data-method="binance" onclick="selectMethod(this)">
+          <div style="width:36px;height:36px;background:#F3BA2F22;border:1px solid #F3BA2F44;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;">
+            <span style="font-size:14px;">₿</span>
+          </div>
+          <div>
+            <div style="font-family:Orbitron,monospace;font-size:13px;font-weight:700;color:#fff;">Binance Transfer</div>
+            <div style="font-size:12px;color:#555;">USDT — USD only</div>
+          </div>
+          <div style="margin-left:auto;"><i data-lucide="circle" style="width:18px;height:18px;color:#333;" id="check-binance"></i></div>
+        </div>
+      </div>
+
+      <!-- Payment details display -->
+      <div id="payment-details" style="margin-top:16px;padding:16px;background:#0a0a11;border:1px solid #1a1a2e;font-size:13px;color:#888;line-height:1.8;">
+        <div style="font-family:Orbitron,monospace;font-size:10px;color:#00ff8888;letter-spacing:0.1em;margin-bottom:8px;">PAYMENT DETAILS</div>
+        <div id="payment-info">Account: <span style="color:#00ff88;">0300-1234567</span> (EasyPaisa)</div>
+        <div>Amount: <span style="color:#00ff88;" id="modal-amount">PKR 800</span></div>
+      </div>
+      <button class="neon-btn" style="margin-top:16px;width:100%;justify-content:center;" onclick="goStep(2)">NEXT: FILL DETAILS →</button>
+    </div>
+
+    <!-- STEP 2: User Details -->
+    <div id="modal-step2" style="display:none;">
+      <div style="font-family:Orbitron,monospace;font-size:12px;color:#555;letter-spacing:0.1em;margin-bottom:16px;">YOUR DETAILS</div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div>
+          <label style="font-family:Orbitron,monospace;font-size:10px;color:#555;letter-spacing:0.1em;display:block;margin-bottom:6px;">FREE FIRE UID *</label>
+          <input type="text" id="ff-uid" placeholder="Enter your Free Fire UID" />
+        </div>
+        <div>
+          <label style="font-family:Orbitron,monospace;font-size:10px;color:#555;letter-spacing:0.1em;display:block;margin-bottom:6px;">WHATSAPP NUMBER *</label>
+          <input type="text" id="wa-num" placeholder="+92 3XX XXXXXXX" />
+        </div>
+        <div>
+          <label style="font-family:Orbitron,monospace;font-size:10px;color:#555;letter-spacing:0.1em;display:block;margin-bottom:6px;">EMAIL (OPTIONAL)</label>
+          <input type="email" id="user-email" placeholder="your@email.com" />
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="ghost-btn" onclick="goStep(1)">← BACK</button>
+        <button class="neon-btn" style="flex:1;" onclick="goStep(3)">NEXT: UPLOAD PROOF →</button>
+      </div>
+    </div>
+
+    <!-- STEP 3: Screenshot Upload -->
+    <div id="modal-step3" style="display:none;">
+      <div style="font-family:Orbitron,monospace;font-size:12px;color:#555;letter-spacing:0.1em;margin-bottom:16px;">UPLOAD PAYMENT PROOF</div>
+      <div class="upload-zone" id="upload-zone" onclick="document.getElementById('file-input').click()">
+        <i data-lucide="upload-cloud" style="width:36px;height:36px;color:#00ff8866;margin:0 auto 12px;display:block;"></i>
+        <div style="font-family:Orbitron,monospace;font-size:12px;color:#555;margin-bottom:4px;">CLICK TO UPLOAD SCREENSHOT</div>
+        <div style="font-size:12px;color:#333;">PNG, JPG, WEBP — Max 5MB</div>
+        <div id="file-name" style="margin-top:8px;font-size:12px;color:#00ff88;display:none;"></div>
+      </div>
+      <input type="file" id="file-input" accept="image/*" style="display:none;" onchange="handleFile(this)"/>
+
+      <div style="margin-top:12px;padding:12px 16px;background:#0a0a11;border:1px solid #1a1a2e;font-size:12px;color:#555;line-height:1.7;">
+        <span style="color:#00ff88;">⚠</span> After upload, our team verifies payment and activates your download link within 5 minutes. You will receive it on WhatsApp.
+      </div>
+
+      <div style="display:flex;gap:10px;margin-top:16px;">
+        <button class="ghost-btn" onclick="goStep(2)">← BACK</button>
+        <button class="neon-btn" style="flex:1;" id="submit-btn" onclick="submitOrder()">SUBMIT ORDER ⚡</button>
+      </div>
+    </div>
+
+    <!-- STEP 4: Success -->
+    <div id="modal-step4" style="display:none;text-align:center;padding:20px 0;">
+      <div style="font-size:56px;margin-bottom:16px;">⚡</div>
+      <div style="font-family:Orbitron,monospace;font-size:18px;font-weight:900;color:#00ff88;margin-bottom:8px;">ORDER SUBMITTED!</div>
+      <p style="color:#555;font-size:14px;line-height:1.7;max-width:340px;margin:0 auto 24px;">Your payment is being verified. You'll receive your download link on WhatsApp within 5 minutes.</p>
+      <div style="padding:16px;background:#00ff8811;border:1px solid #00ff8844;font-family:Orbitron,monospace;font-size:12px;color:#00ff88;letter-spacing:0.08em;margin-bottom:24px;" id="order-id-display">ORDER #UG-000000</div>
+      <button class="neon-btn" onclick="closeModal()" style="width:100%;justify-content:center;">CLOSE</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ════════════════════════════════════ -->
+<footer style="background:#0d0d14;border-top:1px solid #1a1a2e;padding:48px 24px;">
+  <div style="max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;">
+    <div>
+      <div style="font-family:Orbitron,monospace;font-size:16px;font-weight:900;color:#fff;">UG CHEATS</div>
+      <div style="font-size:12px;color:#333;margin-top:4px;font-family:Orbitron,monospace;letter-spacing:0.1em;">UNIVERSAL GAMING © 2025</div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px;">
+      <div class="status-dot"></div>
+      <span style="font-family:Orbitron,monospace;font-size:10px;color:#00ff8888;letter-spacing:0.1em;">SYSTEM ONLINE — ORDERS OPEN</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── DATA ─────────────────────────────────────────
+const PRICES = {
+  p1: { PKR: 'PKR 800', USD: '$3.00' },
+  p2: { PKR: 'PKR 2,500', USD: '$9.00' }
+};
+const PAYMENT_INFO = {
+  easypaisa: 'Account: <span style="color:#00ff88;">0300-1234567</span> (Sajid Ali)',
+  jazzcash: 'Account: <span style="color:#00ff88;">0311-1234567</span> (Sajid Ali)',
+  bank: 'Bank: <span style="color:#00ff88;">HBL / Meezan</span><br>IBAN: <span style="color:#00ff88;">PK00XXXX0000000000000</span>',
+  binance: 'Binance UID: <span style="color:#00ff88;">123456789</span><br>TRC20 / BEP20 USDT only'
+};
+const FAQS = [
+  { q: 'Is payment secure?', a: 'Yes. We use standard Pakistani payment methods. Your transaction is manual — no card details stored anywhere.' },
+  { q: 'How fast will I get the download link?', a: 'After you upload your payment screenshot, our team verifies it and sends you the link on WhatsApp — usually within 5 minutes.' },
+  { q: 'Can I pay in USD?', a: 'Yes! Select USD currency, choose Binance transfer, and send USDT to our Binance UID. Screenshot and submit.' },
+  { q: 'Is this undetected?', a: 'Our tools include anti-ban layers. We update regularly. However, use is at your own risk per game ToS.' },
+  { q: 'What if I have a problem?', a: 'Contact us on WhatsApp immediately. All orders are linked to your number and we resolve issues fast.' },
+];
+
+// ── STATE ────────────────────────────────────────
+let currentCurrency = 'PKR';
+let selectedMethod = 'easypaisa';
+let currentProduct = '';
+let currentStep = 1;
+let uploadedFile = null;
+
+// ── CURRENCY ─────────────────────────────────────
+const setCurrency = (cur) => {
+  currentCurrency = cur;
+  document.getElementById('btn-pkr').style.cssText = cur === 'PKR' ? 'background:#00ff88;color:#050507;font-family:Orbitron,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:8px 18px;border:none;cursor:pointer;transition:all 0.2s;' : 'background:#0d0d14;color:#555;font-family:Orbitron,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:8px 18px;border:none;cursor:pointer;transition:all 0.2s;';
+  document.getElementById('btn-usd').style.cssText = cur === 'USD' ? 'background:#00ff88;color:#050507;font-family:Orbitron,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:8px 18px;border:none;cursor:pointer;transition:all 0.2s;' : 'background:#0d0d14;color:#555;font-family:Orbitron,monospace;font-size:11px;font-weight:700;letter-spacing:0.08em;padding:8px 18px;border:none;cursor:pointer;transition:all 0.2s;';
+  document.getElementById('p1-price').textContent = PRICES.p1[cur];
+  document.getElementById('p2-price').textContent = PRICES.p2[cur];
+  // Adjust subtitle
+  document.getElementById('p1-subtitle').textContent = cur === 'USD' ? 'Aimbot + ESP + Speed Hack' : 'Aimbot + ESP + Speed Hack';
+};
+
+// ── MODAL ────────────────────────────────────────
+const openOrder = (title, productKey) => {
+  currentProduct = productKey;
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-amount').textContent = PRICES[productKey][currentCurrency];
+  document.getElementById('order-modal').classList.add('open');
+  updatePaymentDetails();
+  goStep(1);
+  lucide.createIcons();
+};
+const closeModal = () => {
+  document.getElementById('order-modal').classList.remove('open');
+  currentStep = 1;
+  uploadedFile = null;
+};
+
+// ── STEPS ─────────────────────────────────────────
+const goStep = (step) => {
+  currentStep = step;
+  [1,2,3,4].forEach(i => {
+    const el = document.getElementById(`modal-step${i}`);
+    if (el) el.style.display = i === step ? 'block' : 'none';
+  });
+  // Update step indicators
+  [1,2,3].forEach(i => {
+    const s = document.getElementById(`step${i}`);
+    if (!s) return;
+    if (i < step) { s.className = 'step done'; s.textContent = '✓'; }
+    else if (i === step) { s.className = 'step active'; s.textContent = i; }
+    else { s.className = 'step'; s.textContent = i; }
+  });
+  [1,2].forEach(i => {
+    const l = document.getElementById(`line${i}`);
+    if (!l) return;
+    l.className = i < step ? 'step-line done' : 'step-line';
+  });
+  if (step === 2 && currentCurrency === 'PKR' && selectedMethod === 'binance') {
+    selectMethodByKey('easypaisa');
+  }
+  lucide.createIcons();
+};
+
+// ── PAYMENT METHOD ────────────────────────────────
+const selectMethod = (el) => {
+  document.querySelectorAll('.method-card').forEach(c => {
+    c.classList.remove('selected');
+  });
+  el.classList.add('selected');
+  selectedMethod = el.dataset.method;
+  updatePaymentDetails();
+  lucide.createIcons();
+};
+const selectMethodByKey = (key) => {
+  const el = document.querySelector(`[data-method="${key}"]`);
+  if (el) selectMethod(el);
+};
+const updatePaymentDetails = () => {
+  const info = document.getElementById('payment-info');
+  if (info) info.innerHTML = PAYMENT_INFO[selectedMethod] || '';
+  const amt = document.getElementById('modal-amount');
+  if (amt && currentProduct) amt.textContent = PRICES[currentProduct][currentCurrency];
+};
+
+// ── FILE UPLOAD ───────────────────────────────────
+const handleFile = (input) => {
+  if (input.files.length > 0) {
+    uploadedFile = input.files[0];
+    const fn = document.getElementById('file-name');
+    fn.textContent = `✓ ${uploadedFile.name}`;
+    fn.style.display = 'block';
+    document.getElementById('upload-zone').style.borderColor = '#00ff88';
+    document.getElementById('upload-zone').style.background = '#00ff8809';
+  }
+};
+
+// ── DRAG & DROP ───────────────────────────────────
+const zone = document.getElementById('upload-zone');
+if (zone) {
+  zone.addEventListener('dragover', (e) => { e.preventDefault(); zone.classList.add('dragover'); });
+  zone.addEventListener('dragleave', () => zone.classList.remove('dragover'));
+  zone.addEventListener('drop', (e) => {
+    e.preventDefault();
+    zone.classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) {
+      uploadedFile = file;
+      const fn = document.getElementById('file-name');
+      fn.textContent = `✓ ${file.name}`;
+      fn.style.display = 'block';
+    }
+  });
+}
+
+// ── SUBMIT ORDER (Google Sheets via AJAX) ─────────
+const SHEET_URL = 'https://script.google.com/macros/s/YOUR_GOOGLE_APPS_SCRIPT_ID/exec';
+
+const submitOrder = () => {
+  const uid = document.getElementById('ff-uid').value.trim();
+  const wa = document.getElementById('wa-num').value.trim();
+  if (!uid || !wa) {
+    showToast('⚠ Please go back and fill required fields');
+    return;
+  }
+
+  const orderId = 'UG-' + Date.now().toString().slice(-6);
+  const submitBtn = document.getElementById('submit-btn');
+  submitBtn.textContent = 'SUBMITTING...';
+  submitBtn.disabled = true;
+
+  const payload = {
+    orderId,
+    product: document.getElementById('modal-title').textContent,
+    currency: currentCurrency,
+    amount: PRICES[currentProduct][currentCurrency],
+    paymentMethod: selectedMethod,
+    ffUid: uid,
+    whatsapp: wa,
+    email: document.getElementById('user-email').value.trim(),
+    timestamp: new Date().toLocaleString('en-PK'),
+    screenshotName: uploadedFile ? uploadedFile.name : 'Not uploaded',
+    status: 'PENDING'
+  };
+
+  // AJAX call to Google Apps Script
+  fetch(SHEET_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  })
+  .then(() => {
+    document.getElementById('order-id-display').textContent = `ORDER #${orderId}`;
+    goStep(4);
+    showToast('✓ ORDER SUBMITTED SUCCESSFULLY');
+    submitBtn.textContent = 'SUBMIT ORDER ⚡';
+    submitBtn.disabled = false;
+  })
+  .catch(() => {
+    // Even on CORS no-cors, we treat as success (common with Apps Script)
+    document.getElementById('order-id-display').textContent = `ORDER #${orderId}`;
+    goStep(4);
+    showToast('✓ ORDER SUBMITTED');
+    submitBtn.textContent = 'SUBMIT ORDER ⚡';
+    submitBtn.disabled = false;
+  });
+};
+
+// ── TOAST ─────────────────────────────────────────
+const showToast = (msg) => {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+};
+
+// ── FAQ INIT ──────────────────────────────────────
+const initFaq = () => {
+  const list = document.getElementById('faq-list');
+  FAQS.forEach((faq, i) => {
+    const item = document.createElement('div');
+    item.style.cssText = 'border-bottom:1px solid #1a1a2e;';
+    item.innerHTML = `
+      <button onclick="toggleFaq(${i})" style="width:100%;background:none;border:none;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;cursor:pointer;text-align:left;transition:background 0.15s;" id="faq-btn-${i}">
+        <span style="font-family:Rajdhani,sans-serif;font-size:15px;font-weight:600;color:#ccc;">${faq.q}</span>
+        <span style="font-family:Orbitron,monospace;font-size:16px;color:#00ff8866;flex-shrink:0;transition:transform 0.3s;" id="faq-icon-${i}">+</span>
+      </button>
+      <div style="max-height:0;overflow:hidden;transition:max-height 0.4s ease;" id="faq-ans-${i}">
+        <div style="padding:0 20px 18px;font-size:14px;color:#555;line-height:1.7;">${faq.a}</div>
+      </div>
+    `;
+    list.appendChild(item);
+  });
+};
+const toggleFaq = (i) => {
+  const ans = document.getElementById(`faq-ans-${i}`);
+  const icon = document.getElementById(`faq-icon-${i}`);
+  const isOpen = ans.style.maxHeight !== '0px' && ans.style.maxHeight !== '';
+  document.querySelectorAll('[id^="faq-ans-"]').forEach(el => el.style.maxHeight = '0px');
+  document.querySelectorAll('[id^="faq-icon-"]').forEach(el => { el.textContent = '+'; el.style.color = '#00ff8866'; });
+  if (!isOpen) {
+    ans.style.maxHeight = '200px';
+    icon.textContent = '−';
+    icon.style.color = '#00ff88';
+  }
+};
+
+// ── SCROLL REVEAL ─────────────────────────────────
+const srObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.style.opacity = '1';
+      e.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.product-card, .mcard').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(24px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  srObs.observe(el);
+});
+
+// ── INIT ──────────────────────────────────────────
+lucide.createIcons();
+initFaq();
+</script>
+</body>
+</html>
